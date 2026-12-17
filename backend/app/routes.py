@@ -109,8 +109,6 @@ def me():
 
 @api.get("/cases")
 def cases():
-    if current_user() and request.headers.get("Authorization"):
-        pass
     items = db.session.query(Case).filter_by(status=CaseStatus.PUBLISHED).all()
     return jsonify(cases=[serialize_case(case) for case in items])
 
